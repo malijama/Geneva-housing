@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Organismes Publics",
+    "description": "Services publics et fondations de logement",
+    "icon": "🏛️"
+  },
+  {
+    "id": 2,
+    "name": "Hébergement d'Urgence",
+    "description": "Solutions d'urgence pour sans-abri",
+    "icon": "🆘"
+  },
+  {
+    "id": 3,
+    "name": "Logements Thérapeutiques",
+    "description": "Logements avec accompagnement médico-social",
+    "icon": "🏥"
+  },
+  {
+    "id": 4,
+    "name": "Résidences Étudiantes",
+    "description": "Logements pour étudiants",
+    "icon": "🎓"
+  },
+  {
+    "id": 5,
+    "name": "Logements Seniors",
+    "description": "Logements adaptés aux personnes âgées",
+    "icon": "👴"
+  },
+  {
+    "id": 6,
+    "name": "Régies Immobilières",
+    "description": "Régies privées et gérances immobilières",
+    "icon": "🏢"
+  },
+  {
+    "id": 7,
+    "name": "Contacts d'Urgence",
+    "description": "Numéros d'urgence prioritaires",
+    "icon": "📞"
+  },
+  {
+    "id": 8,
+    "name": "Autres Ressources",
+    "description": "Autres plateformes et services utiles",
+    "icon": "📋"
+  }
+]

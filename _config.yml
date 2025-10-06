@@ -1,0 +1,39 @@
+# Configuration pour GitHub Pages
+title: "Répertoire Logement Genève"
+description: "Répertoire ultra-détaillé des organismes et solutions de logement à Genève - 30+ organismes avec coordonnées complètes"
+url: "https://malijama.github.io"
+baseurl: "/Geneva-housing"
+
+# Métadonnées
+author: "malijama"
+lang: "fr"
+
+# GitHub Pages settings
+theme: null
+plugins: []
+
+# Inclusion/exclusion des fichiers
+include:
+  - "_config.yml"
+  - "data/"
+  - "*.html"
+  - "*.css"
+  - "*.js"
+
+exclude:
+  - "backend/"
+  - "node_modules/"
+  - "*.md"
+  - "*.sh"
+  - "*.pem"
+  - "*.key"
+  - ".git/"
+  - ".gitignore"
+
+# Configuration du markdown
+markdown: kramdown
+highlighter: rouge
+
+# Configuration Jekyll
+permalink: pretty
+timezone: Europe/Zurich

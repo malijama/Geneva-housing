@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Répertoire Logement Genève - Solutions complètes de logement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>🏠 Répertoire Logement Genève</h1>
+                <p>Répertoire ultra-détaillé des organismes et solutions de logement à Genève</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Emergency Contacts Banner -->
+            <section class="emergency-banner">
+                <div class="emergency-content">
+                    <h2>🚨 Contacts d'Urgence</h2>
+                    <div class="emergency-contacts">
+                        <div class="emergency-contact">
+                            <strong>Sans-abri:</strong> <a href="tel:0800222210">0800 22 22 10</a> (gratuit)
+                        </div>
+                        <div class="emergency-contact">
+                            <strong>Urgence vitale:</strong> <a href="tel:144">144</a>
+                        </div>
+                        <div class="emergency-contact">
+                            <strong>Plan Grand Froid:</strong> <a href="tel:0800222210">0800 22 22 10</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="search-section">
+                <div class="search-tabs">
+                    <button class="tab-btn active" data-tab="organizations">📋 Organismes</button>
+                    <button class="tab-btn" data-tab="links">🔗 Plateformes</button>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Rechercher par nom, mission, adresse...">
+                    <button id="searchBtn">🔍 Rechercher</button>
+                </div>
+                <div class="filter-container">
+                    <select id="categoryFilter">
+                        <option value="">Toutes les catégories</option>
+                    </select>
+                    <button id="emergencyFilter">🚨 Urgences seulement</button>
+                    <button id="resetBtn">Réinitialiser</button>
+                </div>
+            </section>
+
+            <section class="categories-section">
+                <h2>Catégories d'Organismes</h2>
+                <div id="categoriesGrid" class="categories-grid"></div>
+            </section>
+
+            <section class="results-section">
+                <div id="searchResults" class="search-results" style="display: none;">
+                    <h3>Résultats de recherche</h3>
+                    <div id="resultsList" class="results-list"></div>
+                </div>
+                
+                <div id="categoryResults" class="category-results" style="display: none;">
+                    <h3 id="categoryTitle"></h3>
+                    <div id="organizationsList" class="organizations-list"></div>
+                    <div id="linksList" class="links-list"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Répertoire Logement Genève - Solutions complètes de logement</p>
+            <p><small>Répertoire ultra-détaillé de 30+ organismes avec coordonnées complètes</small></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

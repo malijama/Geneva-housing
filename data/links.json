@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "name": "ImmoStreet.ch",
+    "url": "https://www.immostreet.ch/louer/geneve",
+    "description": "Plateforme de location immobilière",
+    "category_id": 8,
+    "category_name": "Autres Ressources",
+    "category_icon": "📋"
+  },
+  {
+    "id": 2,
+    "name": "Homegate",
+    "url": "https://www.homegate.ch/louer/appartement/canton-geneve/liste-resultats",
+    "description": "Principal portail immobilier suisse",
+    "category_id": 8,
+    "category_name": "Autres Ressources",
+    "category_icon": "📋"
+  },
+  {
+    "id": 3,
+    "name": "ImmoScout24",
+    "url": "https://www.immoscout24.ch/fr/louer/appartement/canton-geneve",
+    "description": "Plateforme de recherche immobilière",
+    "category_id": 8,
+    "category_name": "Autres Ressources",
+    "category_icon": "📋"
+  },
+  {
+    "id": 4,
+    "name": "Ville de Genève - Logement",
+    "url": "https://www.ville-geneve.ch/themes/logement/",
+    "description": "Informations officielles sur le logement",
+    "category_id": 8,
+    "category_name": "Autres Ressources",
+    "category_icon": "📋"
+  },
+  {
+    "id": 5,
+    "name": "Canton de Genève - Logement",
+    "url": "https://www.ge.ch/themes/logement",
+    "description": "Ressources cantonales pour le logement",
+    "category_id": 8,
+    "category_name": "Autres Ressources",
+    "category_icon": "📋"
+  },
+  {
+    "id": 6,
+    "name": "ASLOCA Genève",
+    "url": "https://www.asloca.ch/geneve/",
+    "description": "Association suisse des locataires",
+    "category_id": 8,
+    "category_name": "Autres Ressources",
+    "category_icon": "📋"
+  }
+]
