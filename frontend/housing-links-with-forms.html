@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaires Logement Genève - Accès direct aux demandes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fafc;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .header-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            background: #e2e8f0;
+            padding: 1rem 0;
+            text-align: center;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        main {
+            padding: 3rem 0;
+        }
+
+        .search-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #searchInput {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        #searchBtn, #resetBtn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        #resetBtn {
+            background: #64748b;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+
+        .categories-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: #1e293b;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: #10b981;
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .category-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .category-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .category-count {
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        .commune-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #10b981;
+        }
+
+        .commune-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .commune-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .commune-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-available {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-limited {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-closed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .commune-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .commune-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-form {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-form:hover {
+            background: #059669;
+        }
+
+        .btn-conditions {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-conditions:hover {
+            background: #2563eb;
+        }
+
+        .btn-contact {
+            background: #64748b;
+            color: white;
+        }
+
+        .btn-contact:hover {
+            background: #475569;
+        }
+
+        .conditions-summary {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .conditions-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .conditions-list {
+            list-style: none;
+            margin: 0;
+        }
+
+        .conditions-list li {
+            margin-bottom: 0.25rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .conditions-list li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .warning-title {
+            font-weight: 600;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .results-section h3 {
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+            font-size: 1.5rem;
+        }
+
+        .back-btn {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .search-container {
+                flex-direction: column;
+            }
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            .commune-info {
+                grid-template-columns: 1fr;
+            }
+            .commune-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>📋 Formulaires Logement Genève</h1>
+                <p>Accès direct aux demandes de logement de toutes les communes genevoises</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="subtitle">
+        <div class="container">
+            🚀 Gagnez du temps : formulaires directs + conditions d'éligibilité pour toutes les communes
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+            <section class="search-section">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Rechercher une commune, condition ou type de logement...">
+                    <button id="searchBtn">🔍 Rechercher</button>
+                    <button id="resetBtn">↻ Reset</button>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="communes">🏘️ Communes (17)</div>
+                    <div class="tab" data-tab="cantonal">🏛️ Cantonal</div>
+                    <div class="tab" data-tab="cooperatives">🤝 Coopératives</div>
+                    <div class="tab" data-tab="etudiants">🎓 Étudiants</div>
+                    <div class="tab" data-tab="seniors">👥 Seniors</div>
+                </div>
+            </section>
+
+            <section class="categories-section" id="categoriesSection">
+                <h2>Formulaires par Catégorie</h2>
+                <div id="categoriesGrid" class="categories-grid"></div>
+            </section>
+
+            <section class="results-section hidden" id="resultsSection">
+                <button id="backBtn" class="back-btn hidden">← Retour aux catégories</button>
+                <h3 id="sectionTitle"></h3>
+                <div id="linksList" class="links-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Formulaires Logement Genève - Accès direct aux demandes</p>
+            <p><small>Application développée pour simplifier les démarches de logement dans le canton de Genève</small></p>
+        </div>
+    </footer>
+
+    <script>
+        const categories = [
+            {id: 'communes', name: 'Communes Genevoises', description: 'Formulaires directs des 17 principales communes', icon: '🏘️'},
+            {id: 'cantonal', name: 'Logements Cantonaux', description: 'SFIDP, HBM, HLM et logements subventionnés', icon: '🏛️'},
+            {id: 'cooperatives', name: 'Coopératives', description: 'CODHA, SCHG, FPLC et autres coopératives', icon: '🤝'},
+            {id: 'etudiants', name: 'Logements Étudiants', description: 'UNIGE, FOJ, résidences universitaires', icon: '🎓'},
+            {id: 'seniors', name: 'Logements Seniors', description: 'Résidences adaptées aux personnes âgées', icon: '👥'}
+        ];
+
+        const communesData = [
+            {
+                name: 'Lancy',
+                status: 'available',
+                housing_count: '764 + 687 FCIL',
+                form_url: 'https://www.lancy.ch/formulaires/formulaire-de-demande-de-logement-et-reglement-ville-de-lancy-et-fcil',
+                conditions_url: 'https://www.lancy.ch/prestations/demande-de-logement',
+                contact: 'Service du logement - Pôle des affaires sociales',
+                conditions: [
+                    'Taux d\'occupation max : +2 pièces vs nb personnes',
+                    'Taux d\'effort : loyer entre 19% et 23% des revenus',
+                    'Lien particulier avec la commune de Lancy requis'
+                ],
+                documents: 'Dossier complet sous 30 jours',
+                particularities: 'Système en ligne, renouvellement annuel obligatoire'
+            },
+            {
+                name: 'Meyrin',
+                status: 'available',
+                housing_count: 'Fondation Nouveau Meyrin',
+                form_url: 'https://www.meyrin.ch/sites/default/files/2021-04/1_demande-de-location.pdf',
+                conditions_url: 'https://meyrin.ch/fr/vie-pratique-vie-pratique-logements/fondation-nouveau-meyrin',
+                contact: 'fnm@meyrin.ch - Rue des Boudines 2',
+                conditions: [
+                    'Lien avec commune : habiter, travailler ou famille directe',
+                    'Résidence 4 ans consécutives dans 8 dernières années à Genève',
+                    'Conditions générales HLM : 2 ans résidence genevoise'
+                ],
+                documents: 'Formulaire + justificatifs financiers et familiaux',
+                particularities: 'Fondation créée en 1966'
+            },
+            {
+                name: 'Vernier',
+                status: 'limited',
+                housing_count: 'Appartements-relais',
+                form_url: 'https://edemarches.vernier.ch/',
+                conditions_url: 'https://www.vernier.ch/vie-pratique/logements/appartements-relais',
+                contact: 'Service de cohésion sociale',
+                conditions: [
+                    'Jeunes adultes en processus d\'intégration professionnelle',
+                    'Solvabilité financière (revenus divers acceptés)',
+                    'Projet de formation/qualification stable'
+                ],
+                documents: 'Évaluation par entretiens avec service social',
+                particularities: 'Appartements transitoires 500-750 CHF, délais plusieurs mois'
+            },
+            {
+                name: 'Onex',
+                status: 'available',
+                housing_count: 'FIVO',
+                form_url: 'https://www.onex.ch/media/document/0/fivo-formulaire-de-demande-2021-ville-onex2.pdf',
+                conditions_url: 'https://www.onex.ch/mes-demarches/demander-un-logement-social-926',
+                contact: 'FIVO - Fondation immobilière Ville d\'Onex',
+                conditions: [
+                    'Conditions générales pour logements subventionnés',
+                    'Critères de revenus selon type de logement'
+                ],
+                documents: 'Justificatifs revenus, copie bail actuel et avenants',
+                particularities: 'Via SFIDP pour quota 20% ou demande directe FIVO'
+            },
+            {
+                name: 'Genève Ville',
+                status: 'available',
+                housing_count: 'Logements municipaux',
+                form_url: 'https://www.geneve.ch/sites/default/files/fileadmin/public/Departement_1/Documents_de_demarches/formulaire-logement-social-demande-ville-geneve.pdf',
+                conditions_url: 'https://www.geneve.ch/demarches/faire-demande-logement-social',
+                contact: 'Services de la Ville de Genève',
+                conditions: [
+                    'Locataires à reloger (démolition, transformation)',
+                    'Logement inadapté à situation familiale/économique',
+                    'Logement insalubre ou raisons médicales'
+                ],
+                documents: '3 types de documents par membre famille',
+                particularities: 'Différents types : social, libre, subventionné'
+            },
+            {
+                name: 'Chêne-Bougeries',
+                status: 'available',
+                housing_count: 'Logements communaux',
+                form_url: 'https://www.chene-bougeries.ch/fileadmin/downloads/Vivre/Logements/2023_CB_Logement_formulaire.pdf',
+                conditions_url: 'https://www.chene-bougeries.ch/vivre/logements/logements-communaux',
+                contact: 'logement@fccbl.ch - Route de Chêne 136',
+                conditions: [
+                    'Conditions spécifiques aux logements communaux'
+                ],
+                documents: 'Formulaire + pièces justificatives',
+                particularities: 'Archivage après 6 mois sans réactivation'
+            },
+            {
+                name: 'Grand-Saconnex',
+                status: 'available',
+                housing_count: '140 appartements Fondation',
+                form_url: 'https://www.grand-saconnex.ch/multimedia/docs/2020/07/Formulairemodif33.pdf',
+                conditions_url: 'https://www.grand-saconnex.ch/vivre-au-grand-saconnex/infos-pratiques/appartements-de-la-fondation',
+                contact: 'Gestionnaire administrative (lun-jeu 9h-12h, 14h-17h)',
+                conditions: [
+                    'Critères de la fondation communale'
+                ],
+                documents: 'Formulaire interactif ou disponible en mairie',
+                particularities: 'Formulaire téléchargeable avec Firefox, IE ou Safari'
+            },
+            {
+                name: 'Plan-les-Ouates',
+                status: 'available',
+                housing_count: '565 logements communaux',
+                form_url: 'https://www.plan-les-ouates.ch/files/demande_de_logement.pdf',
+                conditions_url: 'https://www.plan-les-ouates.ch/pages/vivre-a-plan-les-ouates/le-logement/demande-de-logement',
+                contact: 'Réception mairie ou courrier/email',
+                conditions: [
+                    'Lien avec la commune obligatoire'
+                ],
+                documents: 'Dossier complet avec pièces justificatives',
+                particularities: 'Gestion déléguée aux régies, projets Cherpines dès 2027'
+            },
+            {
+                name: 'Bernex',
+                status: 'limited',
+                housing_count: 'FCBL - selon disponibilité',
+                form_url: 'https://www.bernex.ch/media/document/0/demande-de-logement-hlm-hm.pdf',
+                conditions_url: 'https://www.bernex.ch/fondations-communales/fondation-de-la-commune-de-bernex-pour-le-logement-fcbl-1182/',
+                contact: 'info@bernex.ch - 022 850 92 52/93',
+                conditions: [
+                    'Selon règlement d\'attribution FCBL 2017'
+                ],
+                documents: 'Dossier via régie désignée',
+                particularities: 'Pas de liste d\'attente, annonces lors disponibilités'
+            },
+            {
+                name: 'Thônex',
+                status: 'available',
+                housing_count: 'Communaux + Fondation',
+                form_url: 'https://www.thonex.ch/wp-content/uploads/2021/07/formulaire_demande_logement_2021-FONDATION.pdf',
+                conditions_url: 'https://www.thonex.ch/vivre-a-thonex/mon-logement/logements-communaux/',
+                contact: 'logement@thonex.ch - 022 869 39 70',
+                conditions: [
+                    'Priorité habitants Thônex'
+                ],
+                documents: 'Inscription valable 1 an, renouvellement obligatoire',
+                particularities: 'Double programme : communaux + Fondation'
+            },
+            {
+                name: 'Veyrier',
+                status: 'available',
+                housing_count: 'FIVV + logements seniors',
+                form_url: 'https://veyrier.ch/se-loger-a-veyrier/',
+                conditions_url: 'https://veyrier.ch/se-loger-a-veyrier/',
+                contact: 'info@veyrier.ch - 022 899 10 10',
+                conditions: [
+                    'FIVV - logements à caractère social prioritaire'
+                ],
+                documents: 'Uniquement en ligne, pas d\'applications papier',
+                particularities: 'FIVV créée 2004, logements seniors aux Rasses'
+            },
+            {
+                name: 'Versoix',
+                status: 'available',
+                housing_count: 'Fondation Samuel May',
+                form_url: 'mailto:location.ny@naef.ch',
+                conditions_url: 'https://www.versoix.ch/administration/fondations/fondation-communale-de-versoix-samuel-may-1429',
+                contact: 'Naef Immobilier Nyon - 022 994 23 23',
+                conditions: [
+                    'Domicile à Versoix obligatoire'
+                ],
+                documents: 'Dossier + lettre de motivation',
+                particularities: 'Via Naef Immobilier Nyon'
+            },
+            {
+                name: 'Cologny',
+                status: 'limited',
+                housing_count: 'Appartements communaux',
+                form_url: 'Disponible en mairie uniquement',
+                conditions_url: 'https://cologny.ch/guichet-virtuel/demande-dappartements-communaux',
+                contact: 'Mairie aux heures d\'ouverture',
+                conditions: [
+                    'Résidence principale, pas propriétaire Grand Genève',
+                    'Loyer max 1/3 salaire net',
+                    'Famille directe 5+ ans ou travail 10+ ans commune'
+                ],
+                documents: 'Candidatures limitées aux éligibles',
+                particularities: 'Renouvellement annuel, directive 2019 modifiée 2023'
+            },
+            {
+                name: 'Collonge-Bellerive',
+                status: 'available',
+                housing_count: 'Communal + FICB',
+                form_url: 'https://www.collonge-bellerive.ch/_docn/4797163/Demande_de_logement_communal.pdf',
+                conditions_url: 'https://www.collonge-bellerive.ch/publications/462136',
+                contact: 'Mairie 022 722 11 50 / FICB info@ficb.ch',
+                conditions: [
+                    'Habitant depuis longtemps sur commune',
+                    'Travaillant sur commune ou actif société communale',
+                    'Situation financière adaptée au loyer'
+                ],
+                documents: 'Demande valable 6 mois, renouvelable',
+                particularities: 'Double système : communal + FICB'
+            },
+            {
+                name: 'Bellevue',
+                status: 'available',
+                housing_count: 'Fondation Bellevue',
+                form_url: 'Via Régie Burger SA',
+                conditions_url: 'https://fondationbellevue.ch/location-et-inscription/',
+                contact: 'Régie Burger SA, Rue de Lyon 93, 1211 Genève 3',
+                conditions: [
+                    'Critères d\'attribution de la Fondation'
+                ],
+                documents: 'Document d\'inscription à envoyer à Régie Burger',
+                particularities: 'Commission d\'attribution, priorité liste d\'attente'
+            },
+            {
+                name: 'Satigny',
+                status: 'available',
+                housing_count: 'FCIS',
+                form_url: 'Via FCIS',
+                conditions_url: 'https://www.satigny.ch/pages/ma-commune/reglements/fondation-communale-immobiliere-de-satigny-fcis-212',
+                contact: 'fcis@satigny.ch - 022 753 90 61',
+                conditions: [
+                    'Critères d\'attribution FCIS'
+                ],
+                documents: 'Formulaire FCIS + mise en liste d\'attente',
+                particularities: 'Fondation Communale Immobilière de Satigny'
+            },
+            {
+                name: 'Canton (SFIDP)',
+                status: 'available',
+                housing_count: 'HBM, HLM, HM',
+                form_url: 'https://www.fidp.ch/images/fichiers/inscription/Formulaire-demande-de-logement.pdf',
+                conditions_url: 'https://www.ge.ch/logement-subventionne/inscrire-logement-subventionne',
+                contact: 'SFIDP - avenue Sainte-Clotilde 11, 1205 Genève',
+                conditions: [
+                    'Résidence 2 ans continus à Genève dans 5 dernières années',
+                    'Taux d\'occupation max +2 pièces vs nb occupants',
+                    'Limites de revenus selon type HBM/HLM/HM'
+                ],
+                documents: 'Identité, revenus, situation familiale, logement actuel',
+                particularities: 'Compétence exclusive depuis 2018, horaires 9h-13h'
+            }
+        ];
+
+        const cantonalData = [
+            {
+                name: 'SFIDP - Logements Subventionnés',
+                status: 'available',
+                housing_count: 'HBM, HLM, HM',
+                form_url: 'https://www.fidp.ch/images/fichiers/inscription/Formulaire-demande-de-logement.pdf',
+                conditions_url: 'https://www.ge.ch/logement-subventionne/inscrire-logement-subventionne',
+                contact: '📞 022 807 09 99 - 📧 info@sfidp.ch - Avenue Sainte-Clotilde 11, 1205 Genève - 9h-12h/14h-16h',
+                conditions: [
+                    'Résidence 2 ans continus à Genève dans 5 dernières années',
+                    'Taux d\'occupation max +2 pièces vs nb occupants',
+                    'Limites de revenus selon type HBM/HLM/HM'
+                ],
+                documents: 'Identité, revenus, situation familiale, logement actuel',
+                particularities: 'Compétence exclusive depuis 2018, formulaire valable 1 an'
+            }
+        ];
+
+        const cooperativesData = [
+            {
+                name: 'CODHA',
+                status: 'available',
+                housing_count: 'Coopérative De l\'Habitat Associatif',
+                form_url: 'https://codha.ch',
+                conditions_url: 'https://codha.ch',
+                contact: '📞 022 748 48 61 - 📧 info@codha.ch - Chemin du 23 Août 7, 1205 Genève - Lun-Ven 9h-16h (fermé mer)',
+                conditions: ['Adhésion à la coopérative', 'Participation aux assemblées'],
+                documents: 'Formulaire d\'adhésion + dossier complet',
+                particularities: 'Logements coopératifs, participation démocratique'
+            },
+            {
+                name: 'SCHG',
+                status: 'available',
+                housing_count: 'Société Coopérative d\'Habitation Genève',
+                form_url: 'https://schg.ch',
+                conditions_url: 'https://schg.ch',
+                contact: '📧 location@schg.ch - Rue Charles-Burklin 2, 1203 Genève - Lun-Ven 10h-12h/13h15-16h',
+                conditions: ['Conditions spécifiques SCHG'],
+                documents: 'Dossier de candidature',
+                particularities: 'Une des plus anciennes coopératives genevoises'
+            },
+            {
+                name: 'FPLC',
+                status: 'available',
+                housing_count: '128 coopératives affiliées',
+                form_url: 'https://fplc.ch',
+                conditions_url: 'https://fplc.ch',
+                contact: '📞 022 322 20 70 - 📧 fplc@fplc.ch - Rue des Maraîchers 36, 1205 Genève',
+                conditions: ['Selon coopérative choisie'],
+                documents: 'Variables selon coopérative',
+                particularities: 'Regroupe 128 coopératives de logement'
+            },
+            {
+                name: 'GCHG',
+                status: 'available',
+                housing_count: '80 coopératives membres',
+                form_url: 'https://gchg.ch/membres',
+                conditions_url: 'https://gchg.ch/membres',
+                contact: '📧 info@gchg.ch - Place de la Synagogue 2, 1204 Genève',
+                conditions: ['Selon coopérative membre'],
+                documents: 'Variables selon coopérative',
+                particularities: 'Groupement de 80 coopératives genevoises'
+            },
+            {
+                name: 'Cogerim',
+                status: 'available',
+                housing_count: 'Société Coopérative de Gérance Immobilière',
+                form_url: 'https://cogerim.ch',
+                conditions_url: 'https://cogerim.ch',
+                contact: '📞 022 594 34 34 - 📧 info@cogerim.ch - Avenue de Châtelaine 81B, 1219 Châtelaine - Lun-Ven 8h30-12h/13h30-16h30',
+                conditions: ['Conditions coopérative'],
+                documents: 'Dossier de candidature',
+                particularities: 'Gérance immobilière coopérative'
+            }
+        ];
+
+        const etudiantsData = [
+            {
+                name: 'UNIGE Logements',
+                status: 'available',
+                housing_count: 'Résidences universitaires',
+                form_url: 'https://unige.ch/batiment/service-batiments/logements/accueil',
+                conditions_url: 'https://unige.ch/batiment/service-batiments/logements/accueil',
+                contact: '📞 022 379 77 20 - 📧 logements@unige.ch - Rue de Candolle 4, 1211 Genève 4 - Lun-Ven 10h-13h/14h-16h',
+                conditions: ['Étudiant immatriculé UNIGE', 'Selon disponibilités'],
+                documents: 'Attestation d\'immatriculation + dossier',
+                particularities: 'Priorité étudiants internationaux'
+            },
+            {
+                name: 'FOJ - Fondation Officielle Jeunesse',
+                status: 'available',
+                housing_count: '5 résidences (Voltaire, Beaux-Champs, etc.)',
+                form_url: 'https://foj.ch',
+                conditions_url: 'https://foj.ch',
+                contact: '📞 022 347 02 85 - 📧 sg@foj.ch - Rampe du Pont-Rouge 4, 1213 Petit-Lancy - Lun-Ven 8h-12h/13h30-17h30',
+                conditions: ['Jeunes en formation', 'Age limite variable'],
+                documents: 'Attestation formation + dossier',
+                particularities: 'Le Voltaire, Beaux-Champs, Village-Suisse, Pont-Rouge, Les Zapparts'
+            },
+            {
+                name: 'GELOGE - HES-SO',
+                status: 'limited',
+                housing_count: 'Foyers Champel, Dassier, Pinchat',
+                form_url: 'https://geloge.ch',
+                conditions_url: 'https://geloge.ch',
+                contact: '📞 022 342 53 88 - 📧 info@geloge.ch - Chemin de Pinchat 21A, 1227 Carouge',
+                conditions: ['Priorité étudiants HES'],
+                documents: 'Attestation HES + candidature',
+                particularities: 'Inscriptions fermées pour 2025-2026'
+            },
+            {
+                name: 'AGLAE',
+                status: 'available',
+                housing_count: 'Logements apprentis et étudiants',
+                form_url: 'https://aglae.ch/formulaire-de-contact',
+                conditions_url: 'https://aglae.ch',
+                contact: 'Contact via formulaire sur https://aglae.ch/formulaire-de-contact',
+                conditions: ['Jeunes en formation'],
+                documents: 'Attestation formation',
+                particularities: 'Association coordinatrice - contacter résidences individuelles'
+            },
+            {
+                name: 'CIGUE',
+                status: 'available',
+                housing_count: 'Coopérative personnes en formation',
+                form_url: 'https://cigue.ch',
+                conditions_url: 'https://cigue.ch',
+                contact: '📞 022 734 50 21 - 📧 cigue@unige.ch - 23 Boulevard du Pont-d\'Arve, 1203 Genève - Mar/Jeu 9h30-12h/14h-17h30',
+                conditions: ['Personnes en formation'],
+                documents: 'Dossier formation + candidature',
+                particularities: 'Coopérative spécialisée formation'
+            }
+        ];
+
+        const seniorsData = [
+            {
+                name: 'Pro Senectute Genève',
+                status: 'available',
+                housing_count: 'Services logement seniors',
+                form_url: 'https://www.prosenectute-ge.ch/',
+                conditions_url: 'https://www.prosenectute-ge.ch/',
+                contact: '📞 022 807 05 65 (social) / 022 345 06 77 (cours) - 📧 info@ge.prosenectute.ch - Route de Saint-Julien 5B, 1227 Carouge - 8h-12h/13h30-17h',
+                conditions: ['Age minimum 60-65 ans selon logement'],
+                documents: 'Dossier spécifique seniors',
+                particularities: 'Permanences sociales rue Cornavin 1 - Lun/Mer/Jeu 9h-11h30/14h-16h'
+            },
+            {
+                name: 'Office cantonal personnes âgées (OCPA)',
+                status: 'available',
+                housing_count: 'Service cantonal',
+                form_url: 'https://www.ge.ch/organisation/office-cantonal-personnes-agees',
+                conditions_url: 'https://www.ge.ch/organisation/office-cantonal-personnes-agees',
+                contact: '📞 022 546 12 00 - 📧 ocpa@etat.ge.ch - Route de Chancy 88, 1213 Petit-Lancy',
+                conditions: ['Selon évaluation sociale'],
+                documents: 'Évaluation médico-sociale',
+                particularities: 'Service cantonal pour seniors'
+            },
+            {
+                name: 'CAP Prévoyance (Référence)',
+                status: 'available',
+                housing_count: 'Services caisses de prévoyance',
+                form_url: 'https://cap-prevoyance.ch',
+                conditions_url: 'https://cap-prevoyance.ch',
+                contact: '📞 022 338 10 10 - Rue de Lyon 93, 1203 Genève',
+                conditions: ['Selon statut caisse prévoyance'],
+                documents: 'Dossier selon caisse',
+                particularities: 'CAP Prévoyance et caisses affiliées'
+            }
+        ];
+
+        class HousingFormsApp {
+            constructor() {
+                this.currentTab = 'communes';
+                this.init();
+            }
+
+            init() {
+                this.renderCategories();
+                this.setupEventListeners();
+                this.showTab('communes');
+            }
+
+            renderCategories() {
+                const grid = document.getElementById('categoriesGrid');
+                grid.innerHTML = categories.map(category => {
+                    let count = 0;
+                    if (category.id === 'communes') count = communesData.length;
+                    else if (category.id === 'cantonal') count = cantonalData.length;
+                    else if (category.id === 'cooperatives') count = cooperativesData.length;
+                    else if (category.id === 'etudiants') count = etudiantsData.length;
+                    else if (category.id === 'seniors') count = seniorsData.length;
+                    
+                    return `
+                        <div class="category-card" data-category-id="${category.id}">
+                            <span class="category-icon">${category.icon}</span>
+                            <h3>${category.name}</h3>
+                            <p>${category.description}</p>
+                            <div class="category-count">${count} options</div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.querySelectorAll('.category-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const categoryId = card.dataset.categoryId;
+                        this.showTab(categoryId);
+                    });
+                });
+            }
+
+            showTab(tabId) {
+                this.currentTab = tabId;
+                
+                // Update active tab
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.classList.toggle('active', tab.dataset.tab === tabId);
+                });
+
+                const resultsSection = document.getElementById('resultsSection');
+                const categoriesSection = document.getElementById('categoriesSection');
+                const linksList = document.getElementById('linksList');
+                const sectionTitle = document.getElementById('sectionTitle');
+
+                categoriesSection.classList.add('hidden');
+                resultsSection.classList.remove('hidden');
+
+                let data = [];
+                let title = '';
+
+                switch(tabId) {
+                    case 'communes':
+                        data = communesData;
+                        title = `🏘️ Communes Genevoises (${data.length} communes)`;
+                        break;
+                    case 'cantonal':
+                        data = cantonalData;
+                        title = `🏛️ Logements Cantonaux (${data.length} service)`;
+                        break;
+                    case 'cooperatives':
+                        data = cooperativesData;
+                        title = `🤝 Coopératives (${data.length} coopératives)`;
+                        break;
+                    case 'etudiants':
+                        data = etudiantsData;
+                        title = `🎓 Logements Étudiants (${data.length} options)`;
+                        break;
+                    case 'seniors':
+                        data = seniorsData;
+                        title = `👥 Logements Seniors (${data.length} services)`;
+                        break;
+                    default:
+                        data = communesData;
+                        title = `🏘️ Communes Genevoises (${data.length} communes)`;
+                }
+
+                sectionTitle.textContent = title;
+                linksList.innerHTML = data.map(item => this.renderCommuneCard(item)).join('');
+            }
+
+            renderCommuneCard(commune) {
+                const statusMap = {
+                    'available': { class: 'status-available', text: 'Ouvert' },
+                    'limited': { class: 'status-limited', text: 'Limité' },
+                    'closed': { class: 'status-closed', text: 'Fermé' }
+                };
+
+                const status = statusMap[commune.status];
+
+                return `
+                    <div class="commune-card">
+                        <div class="commune-header">
+                            <h3 class="commune-name">${commune.name}</h3>
+                            <span class="commune-status ${status.class}">${status.text}</span>
+                        </div>
+                        
+                        <div class="commune-info">
+                            <div class="info-item">
+                                <div class="info-label">Logements disponibles</div>
+                                <div class="info-value">${commune.housing_count}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Contact</div>
+                                <div class="info-value">${commune.contact}</div>
+                            </div>
+                        </div>
+
+                        <div class="conditions-summary">
+                            <div class="conditions-title">Conditions principales :</div>
+                            <ul class="conditions-list">
+                                ${commune.conditions.map(condition => `<li>${condition}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="warning-box">
+                            <div class="warning-title">Documents requis :</div>
+                            <div>${commune.documents}</div>
+                        </div>
+
+                        <div class="commune-actions">
+                            <a href="${commune.form_url}" target="_blank" class="action-btn btn-form">
+                                📋 Formulaire de demande
+                            </a>
+                            <a href="${commune.conditions_url}" target="_blank" class="action-btn btn-conditions">
+                                📖 Conditions détaillées
+                            </a>
+                            <a href="mailto:${commune.contact.includes('@') ? commune.contact.split(' - ')[0] : ''}" class="action-btn btn-contact">
+                                📞 Contact
+                            </a>
+                        </div>
+
+                        <div style="margin-top: 1rem; padding: 0.5rem; background: #f8fafc; border-radius: 6px; font-size: 0.9rem; color: #64748b;">
+                            <strong>Particularité :</strong> ${commune.particularities}
+                        </div>
+                    </div>
+                `;
+            }
+
+            performSearch() {
+                const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+                
+                if (!searchTerm) {
+                    this.showTab(this.currentTab);
+                    return;
+                }
+
+                const results = communesData.filter(commune => 
+                    commune.name.toLowerCase().includes(searchTerm) ||
+                    commune.conditions.some(condition => condition.toLowerCase().includes(searchTerm)) ||
+                    commune.particularities.toLowerCase().includes(searchTerm) ||
+                    commune.contact.toLowerCase().includes(searchTerm)
+                );
+                
+                const linksList = document.getElementById('linksList');
+                const sectionTitle = document.getElementById('sectionTitle');
+                const resultsSection = document.getElementById('resultsSection');
+                const categoriesSection = document.getElementById('categoriesSection');
+
+                categoriesSection.classList.add('hidden');
+                resultsSection.classList.remove('hidden');
+                
+                sectionTitle.textContent = `Résultats pour "${document.getElementById('searchInput').value}" (${results.length} résultats)`;
+                linksList.innerHTML = results.map(commune => this.renderCommuneCard(commune)).join('');
+            }
+
+            reset() {
+                document.getElementById('searchInput').value = '';
+                this.showTab('communes');
+            }
+
+            setupEventListeners() {
+                document.getElementById('searchBtn').addEventListener('click', () => {
+                    this.performSearch();
+                });
+
+                document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.performSearch();
+                    }
+                });
+
+                document.getElementById('resetBtn').addEventListener('click', () => {
+                    this.reset();
+                });
+
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        this.showTab(tab.dataset.tab);
+                    });
+                });
+
+                document.getElementById('backBtn').addEventListener('click', () => {
+                    this.renderCategories();
+                    document.getElementById('categoriesSection').classList.remove('hidden');
+                    document.getElementById('resultsSection').classList.add('hidden');
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new HousingFormsApp();
+        });
+    </script>
+</body>
+</html>

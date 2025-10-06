@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liens Logement Genève - Trouvez votre logement facilement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .header-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            background: #e2e8f0;
+            padding: 1rem 0;
+            text-align: center;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        main {
+            padding: 3rem 0;
+        }
+
+        .search-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #searchInput {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        #searchBtn, #resetBtn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        #resetBtn {
+            background: #64748b;
+        }
+
+        .categories-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: #1e293b;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .category-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .category-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .category-count {
+            background: #667eea;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        .results-section h3 {
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+            font-size: 1.5rem;
+        }
+
+        .links-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .link-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .link-header {
+            margin-bottom: 1rem;
+        }
+
+        .link-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+            text-decoration: none;
+        }
+
+        .link-description {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .link-url {
+            color: #667eea;
+            font-size: 0.8rem;
+            word-break: break-all;
+            margin-bottom: 1rem;
+        }
+
+        .visit-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .back-btn {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .search-container {
+                flex-direction: column;
+            }
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>🏠 Liens Logement Genève</h1>
+                <p>Centralisez vos recherches de logement dans le canton de Genève</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="subtitle">
+        <div class="container">
+            📋 Plus de 60 liens officiels organisés par catégories - Service d'Accompagnement au Logement HUG
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+            <section class="search-section">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Rechercher par nom, description ou catégorie...">
+                    <button id="searchBtn">🔍 Rechercher</button>
+                    <button id="resetBtn">↻ Reset</button>
+                </div>
+            </section>
+
+            <section class="categories-section" id="categoriesSection">
+                <h2>Catégories de Logement</h2>
+                <div id="categoriesGrid" class="categories-grid"></div>
+            </section>
+
+            <section class="results-section hidden" id="resultsSection">
+                <button id="backBtn" class="back-btn hidden">← Retour aux catégories</button>
+                <h3 id="sectionTitle"></h3>
+                <div id="linksList" class="links-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Liens Logement Genève - Faciliter votre recherche de logement</p>
+            <p><small>Application développée avec les données officielles du Service d'Accompagnement au Logement</small></p>
+        </div>
+    </footer>
+
+    <script>
+        const categories = [
+            {id: 1, name: 'Régies Publiques & Fondations', description: 'Logements sociaux, HBM et caisses de prévoyance', icon: '🏛️'},
+            {id: 2, name: 'Moteurs de Recherche Immobiliers', description: 'Plateformes et portails de recherche', icon: '🔍'},
+            {id: 3, name: 'Petites Annonces', description: 'Sites de petites annonces immobilières', icon: '📰'},
+            {id: 4, name: 'Coopératives', description: 'Coopératives de logement', icon: '🤝'},
+            {id: 5, name: 'Étudiants & Apprentis', description: 'Logements pour jeunes en formation', icon: '🎓'},
+            {id: 6, name: 'Résidences Universitaires', description: 'Logements universitaires officiels', icon: '🏫'},
+            {id: 7, name: 'Logements Jeunes Femmes', description: 'Foyers et résidences pour étudiantes', icon: '👩‍🎓'},
+            {id: 8, name: 'Co-location & Autres', description: 'Solutions alternatives de logement', icon: '🏡'},
+            {id: 9, name: 'Fondations Communales', description: '20 communes avec fondations immobilières', icon: '🏘️'}
+        ];
+
+        const housingLinks = [
+            // Régies Publiques & Fondations
+            {id: 1, name: 'FIDP - Fondations Immobilières de Droit Public', url: 'https://fidp.ch', description: 'Fondations Immobilières de Droit Public', category_id: 1},
+            {id: 2, name: 'Genève.ch - Demande logement social', url: 'https://www.geneve.ch/fr/demarches/faire-demande-logement-social', description: 'Gérance Immobilière Municipale (GIM)', category_id: 1},
+            {id: 3, name: 'FVGLS - Fondation Ville de Genève', url: 'https://fvgls.ch/', description: 'Fondation de la Ville de Genève pour le Logement Social', category_id: 1},
+            {id: 4, name: 'CPEG - Caisse prévoyance État', url: 'https://cpeg.ch/parc-immobilier/locations', description: 'Caisse de prévoyance de l\'État de Genève', category_id: 1},
+            {id: 5, name: 'CAP Prévoyance', url: 'https://cap-prevoyance.ch/formulaire-demande-location-logement/', description: 'Caisse de prévoyance Ville de Genève et communes', category_id: 1},
+            {id: 6, name: 'Parloca Genève', url: 'https://parloca-geneve.ch/regies/', description: 'Fondation immobilière', category_id: 1},
+
+            // Moteurs de Recherche Immobiliers
+            {id: 7, name: 'NPPH Immo', url: 'https://npph.net/immo.html', description: 'Liste alphabétique des régies proposant des appartements à Genève', category_id: 2},
+            {id: 8, name: 'Immobilier.ch', url: 'https://immobilier.ch', description: 'Moteur de recherche immobilier', category_id: 2},
+            {id: 9, name: 'ImmoStreet', url: 'https://immostreet.ch/fr', description: 'Moteur de recherche immobilier', category_id: 2},
+            {id: 10, name: 'ImmoScout24', url: 'https://immoscout24.ch', description: 'Moteur de recherche immobilier', category_id: 2},
+            {id: 11, name: 'Homegate', url: 'https://homegate.ch', description: 'Moteur de recherche, partenaire de nombreuses agences immobilières', category_id: 2},
+            {id: 12, name: 'Home.ch', url: 'https://home.ch', description: 'Moteur de recherche immobilier', category_id: 2},
+            {id: 13, name: 'CAGI Logement', url: 'https://cagi.ch/fr/logement.php', description: 'Service logement du Centre d\'accueil de la Genève internationale', category_id: 2},
+            {id: 14, name: 'Flatfox', url: 'https://flatfox.ch', description: 'Moteur de recherche immobilier', category_id: 2},
+            {id: 15, name: 'Comparis Immobilier', url: 'https://fr.comparis.ch/immobilien/default', description: 'Offres de différents portails immobiliers', category_id: 2},
+
+            // Petites Annonces
+            {id: 16, name: 'PA.GHI.ch', url: 'https://pa.ghi.ch', description: 'Hebdomadaire genevois gratuit, paraît tous les mercredis', category_id: 3},
+            {id: 17, name: 'Anibis', url: 'https://anibis.ch', description: 'Portail de petites annonces gratuites, catégorie "Immobilier-Locations"', category_id: 3},
+            {id: 18, name: 'Petites Annonces', url: 'https://petitesannonces.ch', description: 'Portail de petites annonces gratuites, rubrique "Immobilier"', category_id: 3},
+            {id: 19, name: 'Joomil', url: 'https://joomil.ch', description: 'Portail de petites annonces gratuites, rubrique "Immobilier"', category_id: 3},
+
+            // Coopératives
+            {id: 20, name: 'Cogerim', url: 'https://cogerim.ch', description: 'Société Coopérative de Gérance Immobilière', category_id: 4},
+            {id: 21, name: 'CODHA', url: 'https://codha.ch', description: 'Coopérative De l\'Habitat Associatif', category_id: 4},
+            {id: 22, name: 'SCHG', url: 'https://schg.ch', description: 'Société Coopérative d\'Habitation Genève', category_id: 4},
+            {id: 23, name: 'FPLC', url: 'https://fplc.ch', description: 'Fondation pour la promotion du logement bon marché (128 coopératives)', category_id: 4},
+            {id: 24, name: 'GCHG', url: 'https://gchg.ch/membres', description: 'Groupement des Coopératives d\'Habitation Genevoises (80 coopératives)', category_id: 4},
+
+            // Étudiants & Apprentis
+            {id: 25, name: 'AGLAE', url: 'https://aglae.ch', description: 'Association Genevoise pour le Logement des Apprentis et Étudiants', category_id: 5},
+            {id: 26, name: 'StudentHome', url: 'https://studenthome.ch', description: 'Portail Suisse Romand pour la location de chambres et logements pour étudiants', category_id: 5},
+            {id: 27, name: 'FOJ', url: 'https://foj.ch', description: 'Fondation Officielle de la Jeunesse (Le Voltaire, Beaux-Champs, Village-Suisse, Pont-Rouge, Les Zapparts)', category_id: 5},
+            {id: 28, name: 'CIGUE', url: 'https://cigue.ch', description: 'Coopérative de logements pour personnes en formation', category_id: 5},
+            {id: 29, name: 'ACASE', url: 'tel:0223441982', description: 'Appartements communautaires mixtes pour étudiant.e.s (Tel: 022 344 19 82)', category_id: 5},
+            {id: 30, name: 'Point Commun', url: 'https://pointcommun.ch', description: '2 résidences avec chambres meublées pour jeunes adultes en formation', category_id: 5},
+            {id: 31, name: 'Centre Saint Boniface', url: 'https://cstb.ch', description: 'Pour jeunes en formation de 18 à 28 ans (Plainpalais)', category_id: 5},
+            {id: 32, name: 'John Knox', url: 'https://johnknox.ch', description: 'Pour visiteurs et étudiants, sans limite d\'âge (Grand-Saconnex)', category_id: 5},
+            {id: 33, name: 'UCG Foyer Georges Williams', url: 'https://ucg.ch/foyer-georges-williams', description: 'Pour étudiants, apprentis et stagiaires, de 18 à 35 ans (Jonction)', category_id: 5},
+
+            // Résidences Universitaires
+            {id: 34, name: 'UNIGE Logements', url: 'https://unige.ch/batiment/service-batiments/logements/accueil', description: 'Bureau des logements de l\'Université de Genève', category_id: 6},
+            {id: 35, name: 'GELOGE', url: 'https://geloge.ch', description: 'Logements HES-SO Genève (Foyer Champel, Dassier et Pinchat)', category_id: 6},
+            {id: 36, name: 'Logetud', url: 'https://logetud.ch', description: 'Portail d\'inscription aux logements universitaires (Délai: 31 mai)', category_id: 6},
+            {id: 37, name: 'UNIGE 1h par m²', url: 'https://unige.ch/batiment/service-batiments/logements/1h-par-m22', description: 'Une chambre contre des coups de main (3-5h/semaine)', category_id: 6},
+            {id: 38, name: 'FRUI - Résidence Carlton', url: 'https://frui.ch', description: 'Résidence universitaire internationale - Studios meublés (Pâquis)', category_id: 6},
+            {id: 39, name: 'FRUI - Résidence Rothschild', url: 'https://frui.ch', description: 'Chambres individuelles et studios meublés (Pâquis)', category_id: 6},
+            {id: 40, name: 'CUP1', url: 'https://cup1.ch', description: 'Centre universitaire protestant (Fermé jusqu\'au printemps 2024)', category_id: 6},
+            {id: 41, name: 'BCAS - L\'étage étudiant', url: 'https://bcas.ch/fr/notre-action/letage-etudiant', description: '14 studios + colocation (Chêne-Bougeries)', category_id: 6},
+
+            // Logements Jeunes Femmes
+            {id: 42, name: 'Foyer International', url: 'https://foyerinternational.ch/fr/accueil', description: 'Pour étudiantes et stagiaires, 18-30 ans (Pâquis)', category_id: 7},
+            {id: 43, name: 'Foyer Accueil', url: 'https://foyer-accueil.com', description: 'Pour étudiantes, stagiaires, 18-35 ans (Champel)', category_id: 7},
+            {id: 44, name: 'Foyer de Carouge', url: 'https://foyerdecarouge.ch/lefoyer.html', description: 'Pour étudiantes universitaires, 18-28 ans (Carouge)', category_id: 7},
+            {id: 45, name: 'Home St Pierre', url: 'https://homestpierre.ch/fr/hebergement-a-longue-duree', description: 'Pour étudiantes ou stagiaires, 18-30 ans (Rive)', category_id: 7},
+            {id: 46, name: 'Villa Clotilde', url: 'https://villaclotilde.ch', description: 'Pour étudiantes ou stagiaires, 18-35 ans (Eaux-Vives)', category_id: 7},
+
+            // Co-location & Autres
+            {id: 47, name: 'Ensemble avec Toit', url: 'https://ensembleavectoit.com', description: 'Logement en colocation chez un accueillant en échange de services', category_id: 8},
+            {id: 48, name: 'Homegate - Logement meublé', url: 'https://homegate.ch', description: 'Résidence des Alpes (Regimo) - chambres en appartements communautaires', category_id: 8},
+            {id: 49, name: 'Vernets d\'Arve', url: 'https://vernetsdarve.ch', description: 'Appartements pour femmes seules ou avec enfants', category_id: 8},
+            {id: 50, name: 'Gerpar', url: 'https://gerpar.ch', description: 'Studios et appartements meublés dans 4 résidences', category_id: 8},
+
+            // Fondations Communales (exemple des principales communes)
+            {id: 51, name: 'Aire-la-Ville', url: 'https://aire-la-ville.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 52, name: 'Bellevue', url: 'https://bellevue.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 53, name: 'Bernex', url: 'https://bernex.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 54, name: 'Carouge', url: 'https://carouge.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 55, name: 'Chêne-Bougeries', url: 'https://chene-bougeries.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 56, name: 'Chêne-Bourg', url: 'https://chene-bourg.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 57, name: 'Collonge-Bellerive', url: 'https://collonge-bellerive.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 58, name: 'Confignon', url: 'https://confignon.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 59, name: 'Grand-Saconnex', url: 'https://grand-saconnex.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 60, name: 'Lancy', url: 'https://lancy.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 61, name: 'Meyrin', url: 'https://meyrin.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 62, name: 'Onex', url: 'https://onex.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 63, name: 'Plan-les-Ouates', url: 'https://plan-les-ouates.ch', description: 'Fondation immobilière communale', category_id: 9},
+            {id: 64, name: 'Puplinge', url: 'https://puplinge.ch', description: 'Fondation immobilière communale', category_id: 9}
+        ];
+
+        class HousingLinksApp {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.renderCategories();
+                this.setupEventListeners();
+            }
+
+            renderCategories() {
+                const grid = document.getElementById('categoriesGrid');
+                grid.innerHTML = categories.map(category => {
+                    const linkCount = housingLinks.filter(link => link.category_id === category.id).length;
+                    return `
+                        <div class="category-card" data-category-id="${category.id}">
+                            <span class="category-icon">${category.icon}</span>
+                            <h3>${category.name}</h3>
+                            <p>${category.description}</p>
+                            <div class="category-count">${linkCount} liens</div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.querySelectorAll('.category-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const categoryId = parseInt(card.dataset.categoryId);
+                        this.showCategoryLinks(categoryId);
+                    });
+                });
+            }
+
+            showCategoryLinks(categoryId) {
+                const category = categories.find(c => c.id === categoryId);
+                const links = housingLinks.filter(link => link.category_id === categoryId);
+                
+                document.getElementById('sectionTitle').textContent = `${category.icon} ${category.name} (${links.length} liens)`;
+                this.renderLinks(links);
+                this.showSection('results');
+            }
+
+            renderLinks(links) {
+                const container = document.getElementById('linksList');
+                container.innerHTML = links.map(link => `
+                    <div class="link-card">
+                        <div class="link-header">
+                            <a href="${link.url}" target="_blank" class="link-title">${link.name}</a>
+                        </div>
+                        <p class="link-description">${link.description}</p>
+                        <p class="link-url">${link.url}</p>
+                        <button class="visit-btn" onclick="window.open('${link.url}', '_blank')">
+                            🔗 Visiter le site
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            performSearch() {
+                const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+                
+                if (!searchTerm) {
+                    this.showSection('categories');
+                    return;
+                }
+
+                const results = housingLinks.filter(link => 
+                    link.name.toLowerCase().includes(searchTerm) ||
+                    link.description.toLowerCase().includes(searchTerm) ||
+                    categories.find(c => c.id === link.category_id).name.toLowerCase().includes(searchTerm)
+                );
+                
+                document.getElementById('sectionTitle').textContent = `Résultats pour "${document.getElementById('searchInput').value}" (${results.length} liens)`;
+                this.renderLinks(results);
+                this.showSection('results');
+            }
+
+            showSection(section) {
+                const categoriesSection = document.getElementById('categoriesSection');
+                const resultsSection = document.getElementById('resultsSection');
+                const backBtn = document.getElementById('backBtn');
+
+                if (section === 'categories') {
+                    categoriesSection.classList.remove('hidden');
+                    resultsSection.classList.add('hidden');
+                    backBtn.classList.add('hidden');
+                } else {
+                    categoriesSection.classList.add('hidden');
+                    resultsSection.classList.remove('hidden');
+                    backBtn.classList.remove('hidden');
+                }
+            }
+
+            reset() {
+                document.getElementById('searchInput').value = '';
+                this.showSection('categories');
+            }
+
+            setupEventListeners() {
+                document.getElementById('searchBtn').addEventListener('click', () => {
+                    this.performSearch();
+                });
+
+                document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.performSearch();
+                    }
+                });
+
+                document.getElementById('resetBtn').addEventListener('click', () => {
+                    this.reset();
+                });
+
+                document.getElementById('backBtn').addEventListener('click', () => {
+                    this.showSection('categories');
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new HousingLinksApp();
+        });
+    </script>
+</body>
+</html>
